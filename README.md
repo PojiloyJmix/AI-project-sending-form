@@ -1,58 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AI Contact Form
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web application with an AI-powered contact form.
 
-## About Laravel
+The user submits a request through the form, after which the system:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- receives and validates the submitted data;
+- stores request information in logs;
+- sends the request to an AI model to generate a personalized reply;
+- sends a notification email to the administrator;
+- sends an AI-generated confirmation email to the user.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# Project Setup
 
-## Learning Laravel
+## Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+To run the project, you need:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP >= 8.2
+- Composer
+- Node.js >= 18
+- npm
+- Laravel
+- SMTP service for email delivery (Mailtrap is used)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Installation
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Clone the repository:
 
 ```bash
-composer require laravel/boost --dev
+git clone <repository-url>
 
-php artisan boost:install
+cd project-name
+
+Install PHP dependencies:
+composer install
+
+Install frontend dependencies:
+npm install
+
+Create environment file:
+cp .env.example .env
+
+Generate application key:
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+# Environment Configuration
+Application settings
+`APP_NAME="AI Contact Form"
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost`
 
-## Contributing
+Mail configuration
+The project uses SMTP Mailtrap:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+`MAIL_MAILER=smtp`
+`MAIL_HOST=sandbox.smtp.mailtrap.io`
+`MAIL_PORT=2525`
+`MAIL_USERNAME=MAILTRAP_USERNAME`
+`MAIL_PASSWORD=MAILTRAP_PASSWORD`
+`MAIL_ENCRYPTION=tls`
+`MAIL_FROM_ADDRESS=noreply@example.com`
+`MAIL_FROM_NAME="AI Contact Form"`
+`MAIL_ADMIN=admin@example.com`
 
-## Code of Conduct
+AI configuration
+The project uses Groq API:
+`AI configuration
+The project uses Groq API:`
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Clear Laravel configuration cache:
+`php artisan optimize:clear`
 
-## Security Vulnerabilities
+Running the project
+Start Laravel server:
+`php artisan serve`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Start frontend development server:
+`npm run dev`
 
-## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Technology Stack
+# Backend
+Used technologies:
+PHP 8.2
+Laravel 11
+Laravel HTTP Client
+Laravel Mail
+Laravel Validation
+Laravel Logging
+
+# Frontend
+Used technologies:
+JavaScript ES6+
+Fetch API
+FormData API
+Vite
+
+# AI Integration
+The project uses:
+Groq API
+LLM model llama-3.1-8b-instant
+
+AI is used for:
+analyzing customer messages;
+generating short personalized responses;
+automating the first customer interaction.
+
+# Email System
+Used technologies:
+Laravel Mail
+SMTP Mailtrap
+
+Purpose:
+sending notifications to administrators;
+sending confirmation emails to customers.
